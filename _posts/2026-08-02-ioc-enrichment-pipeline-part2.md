@@ -1,5 +1,5 @@
 ---
-title: "IOC Enrichment Pipeline Part 2: URL and Domain Branches"
+title: "IOC Enrichment Pipeline (Part 2): URL and Domain Branches"
 date: 2026-07-18
 categories:
   - homelab
