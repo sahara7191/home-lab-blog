@@ -1,5 +1,5 @@
 ---
-title: "Building an IOC Enrichment Pipeline with n8n and a Local LLM (Part1)"
+title: "IOC Enrichment Pipeline with n8n and a Local LLM (Part1)"
 date: 2026-07-12
 categories:
   - homelab
