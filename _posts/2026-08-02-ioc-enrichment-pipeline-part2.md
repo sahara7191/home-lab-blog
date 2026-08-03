@@ -44,7 +44,7 @@ At this part, we are going to add to our workflow two more indicator types on th
 | OTX | Open Threat Intelligence Community | [otx.alienvault.com](https://otx.alienvault.com) |
 
 
-- RDAP  Authoritative domain registration and age | [rdap.org](https://rdap.org) *(no key needed)* |
+- RDAP (Authoritative domain registration and age): [rdap.org](https://rdap.org) *(no key needed)* 
 
 - VirusTotal API (from Part 1) is reused for both new branches.
 
@@ -415,6 +415,7 @@ Point the **Complete Form** (Form Ending) node's text at this node by adding `{{
 
 ## Testing
 
+
 **The Domain Branch:**
 
 `microsoft[.]com` 
@@ -422,6 +423,7 @@ Point the **Complete Form** (Form Ending) node's text at this node by adding `{{
 - Proof: Established, registered, no detections. Microsoft passing proves the missing-registrar false positive is gone.
 
 ![Domain test screenshots]({{ "/assets/images/microsoft.png" | relative_url }})
+
 <br>
 
 `wgu[.]edu`
@@ -429,6 +431,7 @@ Point the **Complete Form** (Form Ending) node's text at this node by adding `{{
 - Proof: Not covered by RDAP, but VirusTotal's harmless reputation carries it. The .edu gap is handled.
 
 ![Domain test screenshots]({{ "/assets/images/wgu.png" | relative_url }})
+
 <br>
 
 `yandex[.]ru`
@@ -436,6 +439,7 @@ Point the **Complete Form** (Form Ending) node's text at this node by adding `{{
 - Proof: 50 OTX pulses raise suspicion but do not convict, because VirusTotal has no direct detections.
 
 ![Domain test screenshots]({{ "/assets/images/yandex.png" | relative_url }})
+
 <br>
 
 `evil-domain[.]com`  *(just random name)*
@@ -443,6 +447,7 @@ Point the **Complete Form** (Form Ending) node's text at this node by adding `{{
 - Proof: No registration in RDAP, no age anywhere, no reputation. Genuinely unknown, so not safe to call clean.
 
 ![Domain test screenshots]({{ "/assets/images/evil-domain.png" | relative_url }})
+
 <br>
 
 `financesocks[.]xyz`
@@ -450,7 +455,9 @@ Point the **Complete Form** (Form Ending) node's text at this node by adding `{{
 - Proof: 11 VirusTotal detections convict directly. A young `.xyz` domain with no legitimate footprint.
 
 ![Domain test screenshots]({{ "/assets/images/financesocks.png" | relative_url }})
+
 <br>
+
 
 **The URL Branch:**
 
@@ -459,6 +466,7 @@ Point the **Complete Form** (Form Ending) node's text at this node by adding `{{
 - Proof: 24 VirusTotal detections. urlscan scored it 0, which is exactly why both sources exist.
 
 ![URL test with urlscan screenshot]({{ "/assets/images/OmOL3sk.png" | relative_url }})
+
 <br>
 
 `hxxps://www.googletagmanager[.]com/gtag/js`
@@ -466,6 +474,7 @@ Point the **Complete Form** (Form Ending) node's text at this node by adding `{{
 - Proof: Both sources agree, and urlscan's render shows the genuine Google copyright header. This is the test that convinced me to leave OTX off the URL branch.
 
 ![URL test with urlscan screenshot]({{ "/assets/images/googletagmanager.png" | relative_url }})
+
 <br>
 
 > Same rule as Part 1: do not trust the banner alone. After every test I opened the VirusTotal and urlscan pages in the browser and confirmed the numbers matched. 
