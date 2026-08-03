@@ -36,17 +36,14 @@ At this part, we are going to add to our workflow two more indicator types on th
 
 ## Prerequisites
 
+- RDAP (Authoritative domain registration and age): [rdap.org](https://rdap.org) *(no key needed)* 
+- VirusTotal API (from Part 1) is reused for both new branches.
 - Two new API keys from sources:
 
 | Source | Provides | Link |
 | --- | --- | --- |
 | Urlscan | Live sandbox render of a URL (screenshot, DOM) | [urlscan.io](https://urlscan.io) |
 | OTX | Open Threat Intelligence Community | [otx.alienvault.com](https://otx.alienvault.com) |
-
-
-- RDAP (Authoritative domain registration and age): [rdap.org](https://rdap.org) *(no key needed)* 
-
-- VirusTotal API (from Part 1) is reused for both new branches.
 
 <br>
 
@@ -99,7 +96,6 @@ Three sources (HTTP-Request nodes) feed the domain branch, each answering a diff
 - **Method**: `GET`
 - **URL**: {% raw %}`https://otx.alienvault.com/api/v1/indicators/domain/{{ $('Switch').item.json.ioc }}/general`{% endraw %}
 - **Authentication**: *Generic Credential Type - Header Auth* (Name: `OTX-API`)
-
 <br>
 
 **<u>RDAP</u>**
@@ -277,7 +273,6 @@ return [{ json: { ioc: url, vtId: vtId } }];
 
 >  **Why *visibility: unlisted* ?** 
 Urlscan defaults to public, and anyone can browse public submissions. Submitting a live phishing URL publicly tips off the attacker and can leak tokens embedded in the URL. Always unlisted for real investigation.
-
 <br>
 
 **<u>Wait</u>** - add a **Wait** node set to **30 seconds**. urlscan needs time to render the page before results are ready. 
@@ -457,7 +452,6 @@ Point the **Complete Form** (Form Ending) node's text at this node by adding `{{
 ![Domain test screenshots]({{ "/assets/images/financesocks.png" | relative_url }})
 
 <br>
-
 
 **The URL Branch:**
 
