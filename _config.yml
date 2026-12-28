@@ -39,6 +39,12 @@ baseurl: "/home-lab-blog"
 include:
   - _pages
 
+# Daily Leak Watch editions live in their own section (not mixed with posts)
+collections:
+  leakwatch:
+    output: true
+    permalink: /leak-watch/:name/
+
 # Exclude from processing.
 # The following items will not be processed, by default. Create a custom list
 # to override the default setting.
@@ -78,6 +84,7 @@ footer:
       icon: "fab fa-fw fa-github"
       url: "https://github.com/"
 
+# One defaults block only: posts, pages, leakwatch editions, and the stylesheet
 defaults:
   # _posts
   - scope:
@@ -97,6 +104,19 @@ defaults:
     values:
       layout: single
       author_profile: true
+  # _leakwatch
+  - scope:
+      path: ""
+      type: leakwatch
+    values:
+      layout: single
+      author_profile: true
+      classes: wide
+  # all files: default stylesheet
+  - scope:
+      path: ""
+    values:
+      css: "main"
 
 category_archive:
   type: liquid
@@ -107,11 +127,3 @@ tag_archive:
 
 sass:
   style: compressed
-
-defaults:
-  -
-    scope:
-      path: ""
-    values:
-      css: "main"
-
