@@ -1,4 +1,6 @@
 main:
+  - title: "Leak Watch"
+    url: /leak-watch/
   - title: "Posts"
     url: /posts/
   - title: "Categories"
