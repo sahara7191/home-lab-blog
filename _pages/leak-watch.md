@@ -13,7 +13,15 @@ toc: false
 
 **How to read an edition.** Counts are of unique claims per sector for that day. The *Groups* column lists the actors behind them, most active first. Posts with no clear sector show as "Not Found" or "Other".
 
-Data aggregated from [ransomware.live](https://www.ransomware.live/), used under its terms for non-commercial use with attribution.
+> Data aggregated from **[ransomware.live](https://www.ransomware.live/)**, used under its terms for non-commercial use with attribution.
+
+### How the numbers are counted
+
+- **New claim** — a leak-site post we hadn't recorded before, deduplicated by post URL + title.
+- **Date** — the day a claim first entered our collection (UTC), which may be later than when the actor posted it, since leak sites re-list recent victims for several days.
+- **Group names** — self-reported by the actors, who rename and rebrand often. Treat every name as unverified.
+- **Volume** — counts reflect *claims posted*, not verified breaches. A single group posting many entries at once may be bulk-publishing, recycling, or aggregating data rather than reporting that many distinct breaches.
+- **Corrections** — mistakes are fixed and noted in the following edition.
 
 ## Editions
 
